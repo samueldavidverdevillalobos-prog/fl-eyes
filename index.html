@@ -217,8 +217,8 @@ function pick(x,y,rad){const s=k(),hit=[];for(const c of shown){const d=Math.hyp
 // Returns [the camera itself, a wider search from its name, its whole road or county]; the last two can be empty.
 function find511(c,all){const n=c.n.trim(),made=/ camera \d+$/.test(n),mm=n.match(/(?:MM|Mile Marker)[\s_]*(\d+(?:\.\d+)?)/i);
  const road=/Turnpike/.test(c.r)?'Turnpike':(c.r||'').split(/\s*\/\s*/)[0].replace(/^(I-\d+) [EW]$/,'$1')||c.c||'';
- const first=made?'not provided':mm?mm[0]:n,used=s=>all.reduce((k,o)=>k+o.n.includes(s),0);
- const parts=made?[]:mm?[mm[1]]:n.split(/(?:^|\s+)(?:at|of|and|near|before|after)\s+|[@&_/()]|\s-\s|-(?:SECURITY|S?CCTV|TPAS).*$/i).map(s=>(s||'').trim());
+ const first=made?'not provided':n,used=s=>all.reduce((k,o)=>k+o.n.includes(s),0);
+ const parts=made?[]:mm?[mm[0]]:n.split(/(?:^|\s+)(?:at|of|and|near|before|after)\s+|[@&_/()]|\s-\s|-(?:SECURITY|S?CCTV|TPAS).*$/i).map(s=>(s||'').trim());
  const wide=parts.filter(s=>s.length>2&&s!==first&&s!==road&&!/^(?:north|south|east|west|[NSEW]B?|\d\d?|\w*\d{4}\w*)$/i.test(s)).map(s=>[used(s),s]).filter(p=>p[0]<=25).sort((a,b)=>a[0]-b[0]||b[1].length-a[1].length)[0];
  return[first,wide?wide[1]:'',road===first?c.c||'':road]}
 const row=(c,m)=>{const li=el('li'),b=el('button','row'+(c.off?' off':'')),t=el('span','t');t.append(el('b','',c.n),el('small','',c.off?'No picture at last check. '+about(c):about(c)));b.append(icon('cam'),t);if(m!=null)b.append(el('span','m',far_(m)));b.onclick=()=>open(c,true);li.append(b);return li};
